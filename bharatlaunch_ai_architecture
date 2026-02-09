@@ -1,0 +1,65 @@
+digraph "BharatLaunch AI Architecture" {
+	graph [bgcolor=white fontcolor="#2D3436" fontname="Sans-Serif" fontsize=12 label="BharatLaunch AI Architecture" nodesep=0.60 pad=2.0 rankdir=LR ranksep=0.75 splines=ortho]
+	node [fixedsize=true fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 height=1.4 imagescale=true labelloc=b shape=box style=rounded width=1.4]
+	edge [color="#7B8894"]
+	d9410f9d43784e0088e4c946bb6a9a7f [label="Indian
+Developer" height=2.3 image="C:\Users\T.N.SHAIKH\AppData\Local\Programs\Python\Python312\Lib\site-packages\resources/onprem/client\user.png" shape=none]
+	subgraph "cluster_API Layer" {
+		graph [bgcolor="#E5F5FD" fontname="Sans-Serif" fontsize=12 label="API Layer" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+		"5f8dee00e40e47749913e426fb01f4d8" [label="API Gateway" height=1.9 image="C:\Users\T.N.SHAIKH\AppData\Local\Programs\Python\Python312\Lib\site-packages\resources/aws/network\api-gateway.png" shape=none]
+	}
+	subgraph "cluster_Voice Processing" {
+		graph [bgcolor="#E5F5FD" fontname="Sans-Serif" fontsize=12 label="Voice Processing" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+		"23932e2e60f845c1a560b70d6e8b6de1" [label="Voice Intake" height=1.9 image="C:\Users\T.N.SHAIKH\AppData\Local\Programs\Python\Python312\Lib\site-packages\resources/aws/compute\lambda.png" shape=none]
+		c9dbcea190594843af8d44178e82d05d [label="Bhashini API" height=1.9 image="C:\Users\T.N.SHAIKH\AppData\Local\Programs\Python\Python312\Lib\site-packages\resources/aws/compute\lambda.png" shape=none]
+	}
+	subgraph cluster_Orchestration {
+		graph [bgcolor="#E5F5FD" fontname="Sans-Serif" fontsize=12 label=Orchestration labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+		a5e6c1bad40f4b079740b6b1cfdb30b9 [label=Orchestrator height=1.9 image="C:\Users\T.N.SHAIKH\AppData\Local\Programs\Python\Python312\Lib\site-packages\resources/aws/compute\lambda.png" shape=none]
+		"1a05d8f4ef1840b09d29e6f79802c6b1" [label="Workflow
+State Machine" height=2.3 image="C:\Users\T.N.SHAIKH\AppData\Local\Programs\Python\Python312\Lib\site-packages\resources/aws/integration\step-functions.png" shape=none]
+	}
+	subgraph "cluster_Amazon Bedrock Agents" {
+		graph [bgcolor="#E5F5FD" fontname="Sans-Serif" fontsize=12 label="Amazon Bedrock Agents" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+		"70fd9a131da34679bb5b3888d8205caf" [label="PM Agent" height=1.9 image="C:\Users\T.N.SHAIKH\AppData\Local\Programs\Python\Python312\Lib\site-packages\resources/aws/ml\sagemaker-model.png" shape=none]
+		"9b6d7aa10b6e49d3bf5bfc6b9fc027b4" [label="Architect Agent" height=1.9 image="C:\Users\T.N.SHAIKH\AppData\Local\Programs\Python\Python312\Lib\site-packages\resources/aws/ml\sagemaker-model.png" shape=none]
+		"63353ae08d2e45a1881ed3f0de4c1040" [label="Compliance
+Auditor" height=2.3 image="C:\Users\T.N.SHAIKH\AppData\Local\Programs\Python\Python312\Lib\site-packages\resources/aws/ml\sagemaker-model.png" shape=none]
+	}
+	subgraph "cluster_Data & State" {
+		graph [bgcolor="#E5F5FD" fontname="Sans-Serif" fontsize=12 label="Data & State" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+		c0c181c89e374c65a880183d810cd635 [label="Workflow State" height=1.9 image="C:\Users\T.N.SHAIKH\AppData\Local\Programs\Python\Python312\Lib\site-packages\resources/aws/database\dynamodb.png" shape=none]
+		"1969d4f5e6ec4e1aa85e0d7cd010509c" [label=Documents height=1.9 image="C:\Users\T.N.SHAIKH\AppData\Local\Programs\Python\Python312\Lib\site-packages\resources/aws/storage\simple-storage-service-s3.png" shape=none]
+		"4487e517358547e69ed6a76afe89c933" [label="Code Patterns" height=1.9 image="C:\Users\T.N.SHAIKH\AppData\Local\Programs\Python\Python312\Lib\site-packages\resources/aws/storage\simple-storage-service-s3.png" shape=none]
+	}
+	subgraph "cluster_Code Generation" {
+		graph [bgcolor="#E5F5FD" fontname="Sans-Serif" fontsize=12 label="Code Generation" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+		"754c98faf7774e3e8a6175404a767136" [label="CDK Generator" height=1.9 image="C:\Users\T.N.SHAIKH\AppData\Local\Programs\Python\Python312\Lib\site-packages\resources/aws/compute\lambda.png" shape=none]
+		"4f19989699144199922ef2e8e7094210" [label="Test Generator" height=1.9 image="C:\Users\T.N.SHAIKH\AppData\Local\Programs\Python\Python312\Lib\site-packages\resources/aws/compute\lambda.png" shape=none]
+	}
+	"57964ea5e2ff4c92ba725e56fc51a3f3" [label=CloudWatch height=1.9 image="C:\Users\T.N.SHAIKH\AppData\Local\Programs\Python\Python312\Lib\site-packages\resources/aws/management\cloudwatch.png" shape=none]
+	d9410f9d43784e0088e4c946bb6a9a7f -> "5f8dee00e40e47749913e426fb01f4d8" [label="Voice
+(Hindi/Tamil)" dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"5f8dee00e40e47749913e426fb01f4d8" -> "23932e2e60f845c1a560b70d6e8b6de1" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"23932e2e60f845c1a560b70d6e8b6de1" -> c9dbcea190594843af8d44178e82d05d [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	c9dbcea190594843af8d44178e82d05d -> a5e6c1bad40f4b079740b6b1cfdb30b9 [label="Structured
+Requirements" dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	a5e6c1bad40f4b079740b6b1cfdb30b9 -> "1a05d8f4ef1840b09d29e6f79802c6b1" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"1a05d8f4ef1840b09d29e6f79802c6b1" -> "70fd9a131da34679bb5b3888d8205caf" [label=1 dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"1a05d8f4ef1840b09d29e6f79802c6b1" -> "9b6d7aa10b6e49d3bf5bfc6b9fc027b4" [label=2 dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"1a05d8f4ef1840b09d29e6f79802c6b1" -> "63353ae08d2e45a1881ed3f0de4c1040" [label=3 dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"70fd9a131da34679bb5b3888d8205caf" -> "1969d4f5e6ec4e1aa85e0d7cd010509c" [label="requirements.md" dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"9b6d7aa10b6e49d3bf5bfc6b9fc027b4" -> "1969d4f5e6ec4e1aa85e0d7cd010509c" [label="design.md" dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"63353ae08d2e45a1881ed3f0de4c1040" -> "1969d4f5e6ec4e1aa85e0d7cd010509c" [label=report dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"70fd9a131da34679bb5b3888d8205caf" -> "4487e517358547e69ed6a76afe89c933" [label=query dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"9b6d7aa10b6e49d3bf5bfc6b9fc027b4" -> "4487e517358547e69ed6a76afe89c933" [label=query dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"63353ae08d2e45a1881ed3f0de4c1040" -> "4487e517358547e69ed6a76afe89c933" [label=query dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	a5e6c1bad40f4b079740b6b1cfdb30b9 -> c0c181c89e374c65a880183d810cd635 [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"1969d4f5e6ec4e1aa85e0d7cd010509c" -> "754c98faf7774e3e8a6175404a767136" [label=approved dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"1969d4f5e6ec4e1aa85e0d7cd010509c" -> "4f19989699144199922ef2e8e7094210" [label=approved dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"23932e2e60f845c1a560b70d6e8b6de1" -> "57964ea5e2ff4c92ba725e56fc51a3f3" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	a5e6c1bad40f4b079740b6b1cfdb30b9 -> "57964ea5e2ff4c92ba725e56fc51a3f3" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"70fd9a131da34679bb5b3888d8205caf" -> "57964ea5e2ff4c92ba725e56fc51a3f3" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"9b6d7aa10b6e49d3bf5bfc6b9fc027b4" -> "57964ea5e2ff4c92ba725e56fc51a3f3" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"63353ae08d2e45a1881ed3f0de4c1040" -> "57964ea5e2ff4c92ba725e56fc51a3f3" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+}

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BharatLaunch AI Architecture</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .instructions {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .mermaid {
+            text-align: center;
+            background: white;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🇮🇳 BharatLaunch AI - System Architecture</h1>
+        
+        <div class="instructions">
+            <h3>📸 How to Save as PNG:</h3>
+            <ol>
+                <li>Right-click on the diagram below</li>
+                <li>Select "Save image as..." or "Copy image"</li>
+                <li>Save as <strong>bharatlaunch-architecture.png</strong></li>
+            </ol>
+            <p><strong>Alternative:</strong> Use browser screenshot tools (Windows: Win+Shift+S) to capture the diagram</p>
+        </div>
+
+        <div class="mermaid">
+graph TB
+    subgraph "User Layer"
+        User[Indian Developer<br/>Voice Input: Hindi/Tamil]
+    end
+
+    subgraph "API Layer"
+        API[API Gateway<br/>REST Endpoints]
+    end
+
+    subgraph "Language Processing"
+        VoiceLambda[Voice Intake Lambda<br/>512MB / 30s]
+        Bhashini[Bhashini API<br/>Transcription + Translation]
+    end
+
+    subgraph "Orchestration"
+        Orchestrator[Orchestrator Lambda]
+        StepFn[Step Functions<br/>State Machine]
+    end
+
+    subgraph "Amazon Bedrock Agents"
+        PM[PM Agent<br/>Claude 3.5 Sonnet<br/>Generates requirements.md]
+        Architect[Architect Agent<br/>Claude 3.5 Sonnet<br/>Generates design.md + tasks.md]
+        Compliance[Compliance Auditor<br/>Validates GST/UPI/DPDP]
+    end
+
+    subgraph "Knowledge Layer"
+        OpenSearch[Amazon OpenSearch<br/>Vector Store k-NN]
+        S3Patterns[S3 Code Patterns<br/>CDK Templates]
+    end
+
+    subgraph "State Management"
+        DynamoDB[(DynamoDB<br/>Workflow State<br/>Metrics)]
+        S3Docs[S3 Documents<br/>requirements.md<br/>design.md<br/>tasks.md]
+    end
+
+    subgraph "Code Generation"
+        CDKGen[CDK Generator<br/>TypeScript/Python]
+        TestGen[Test Generator<br/>Property-Based + Unit]
+    end
+
+    subgraph "Monitoring"
+        CloudWatch[CloudWatch<br/>Logs + Metrics + Alarms]
+    end
+
+    User -->|Voice Input| API
+    API --> VoiceLambda
+    VoiceLambda --> Bhashini
+    Bhashini -->|Structured Requirements| Orchestrator
+    
+    Orchestrator --> StepFn
+    StepFn -->|1. Generate Requirements| PM
+    StepFn -->|2. Generate Design| Architect
+    StepFn -->|3. Audit Compliance| Compliance
+    
+    PM -->|Query Patterns| OpenSearch
+    Architect -->|Query Patterns| OpenSearch
+    Compliance -->|Query Rules| OpenSearch
+    OpenSearch --> S3Patterns
+    
+    PM -->|requirements.md| S3Docs
+    Architect -->|design.md + tasks.md| S3Docs
+    Compliance -->|Compliance Report| S3Docs
+    
+    Orchestrator --> DynamoDB
+    StepFn --> DynamoDB
+    
+    S3Docs -->|Approved Specs| CDKGen
+    S3Docs -->|Approved Specs| TestGen
+    
+    VoiceLambda --> CloudWatch
+    Orchestrator --> CloudWatch
+    PM --> CloudWatch
+    Architect --> CloudWatch
+    Compliance --> CloudWatch
+
+    style User fill:#e1f5ff
+    style PM fill:#ff9999
+    style Architect fill:#ff9999
+    style Compliance fill:#ff9999
+    style OpenSearch fill:#99ff99
+    style DynamoDB fill:#ffcc99
+    style S3Docs fill:#ffcc99
+    style CloudWatch fill:#cc99ff
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+graph TB
+    subgraph "User Layer"
+        User[Indian Developer<br/>Voice Input: Hindi/Tamil]
+    end
+
+    subgraph "API Layer"
+        API[API Gateway<br/>REST Endpoints]
+    end
+
+    subgraph "Language Processing"
+        VoiceLambda[Voice Intake Lambda<br/>512MB / 30s]
+        Bhashini[Bhashini API<br/>Transcription + Translation]
+    end
+
+    subgraph "Orchestration"
+        Orchestrator[Orchestrator Lambda]
+        StepFn[Step Functions<br/>State Machine]
+    end
+
+    subgraph "Amazon Bedrock Agents"
+        PM[PM Agent<br/>Claude 3.5 Sonnet<br/>Generates requirements.md]
+        Architect[Architect Agent<br/>Claude 3.5 Sonnet<br/>Generates design.md + tasks.md]
+        Compliance[Compliance Auditor<br/>Validates GST/UPI/DPDP]
+    end
+
+    subgraph "Knowledge Layer"
+        OpenSearch[Amazon OpenSearch<br/>Vector Store k-NN]
+        S3Patterns[S3 Code Patterns<br/>CDK Templates]
+    end
+
+    subgraph "State Management"
+        DynamoDB[(DynamoDB<br/>Workflow State<br/>Metrics)]
+        S3Docs[S3 Documents<br/>requirements.md<br/>design.md<br/>tasks.md]
+    end
+
+    subgraph "Code Generation"
+        CDKGen[CDK Generator<br/>TypeScript/Python]
+        TestGen[Test Generator<br/>Property-Based + Unit]
+    end
+
+    subgraph "Monitoring"
+        CloudWatch[CloudWatch<br/>Logs + Metrics + Alarms]
+    end
+
+    User -->|Voice Input| API
+    API --> VoiceLambda
+    VoiceLambda --> Bhashini
+    Bhashini -->|Structured Requirements| Orchestrator
+    
+    Orchestrator --> StepFn
+    StepFn -->|1. Generate Requirements| PM
+    StepFn -->|2. Generate Design| Architect
+    StepFn -->|3. Audit Compliance| Compliance
+    
+    PM -->|Query Patterns| OpenSearch
+    Architect -->|Query Patterns| OpenSearch
+    Compliance -->|Query Rules| OpenSearch
+    OpenSearch --> S3Patterns
+    
+    PM -->|requirements.md| S3Docs
+    Architect -->|design.md + tasks.md| S3Docs
+    Compliance -->|Compliance Report| S3Docs
+    
+    Orchestrator --> DynamoDB
+    StepFn --> DynamoDB
+    
+    S3Docs -->|Approved Specs| CDKGen
+    S3Docs -->|Approved Specs| TestGen
+    
+    VoiceLambda --> CloudWatch
+    Orchestrator --> CloudWatch
+    PM --> CloudWatch
+    Architect --> CloudWatch
+    Compliance --> CloudWatch
+
+    style User fill:#e1f5ff
+    style PM fill:#ff9999
+    style Architect fill:#ff9999
+    style Compliance fill:#ff9999
+    style OpenSearch fill:#99ff99
+    style DynamoDB fill:#ffcc99
+    style S3Docs fill:#ffcc99
+    style CloudWatch fill:#cc99ff
